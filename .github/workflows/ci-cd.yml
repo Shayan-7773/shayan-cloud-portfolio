@@ -9,6 +9,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   validate-and-build:
     name: Validate and Build Docker Image
@@ -27,6 +30,21 @@ jobs:
 
           echo "All required files are present."
 
-      - name: Build Docker Image
-        run: |
-          docker build -t shayan-portfolio:test .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Publish Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: |
+            shayan7773/shayan-portfolio:latest
+            shayan7773/shayan-portfolio:${{ github.sha }}
