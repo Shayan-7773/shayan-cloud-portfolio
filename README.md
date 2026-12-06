@@ -148,3 +148,11 @@ Follow `deploy/azure-setup-checklist.md`. The assignment expects screenshots of 
 ## 8. What this is not
 
 This package does not create Azure resources automatically, access your Azure subscription, configure billing, or submit screenshots. You perform those portal steps yourself and verify each result. Never share your Azure password or SSH private key.
+
+## Development
+
+This project is being developed as part of a practical Cloud Engineering
+and DevOps course project.
+
+The application will be containerized using Docker and deployed
+through automated CI/CD pipelines.
